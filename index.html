@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Elegant Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TaskFlow</h1>
+            <p class="subtitle">Master your productivity with elegance</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Task Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?">
+                    <select id="prioritySelect">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="addTaskBtn" class="add-btn">Add Task</button>
+                </div>
+            </section>
+
+            <!-- Filters & Stats -->
+            <section class="controls-section">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="low">Low</button>
+                    <button class="filter-btn" data-filter="medium">Medium</button>
+                    <button class="filter-btn" data-filter="high">High</button>
+                </div>
+                <div class="stats">
+                    <span id="taskCount">0 tasks</span>
+                    <button id="loadTipBtn" class="tip-btn">💡 Daily Tip</button>
+                </div>
+            </section>
+
+            <!-- Messages -->
+            <div id="message" class="message"></div>
+            <div id="loading" class="loading" style="display: none;">Loading inspiration...</div>
+            <div id="errorMsg" class="error" style="display: none;"></div>
+
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <ul id="taskList" class="task-list"></ul>
+            </section>
+
+            <!-- API Result -->
+            <section class="tip-section">
+                <div id="apiResult" class="tip-card"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
